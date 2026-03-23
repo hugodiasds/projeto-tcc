@@ -1,0 +1,165 @@
+<!DOCTYPE html> <!-- Define o tipo de documento como HTML5 -->
+<html lang="pt-br"> <!-- Define o idioma da página como português do Brasil -->
+    <head> <!-- Início da seção de cabeçalho da página -->
+      <meta charset="UTF-8" /> <!-- Define a codificação de caracteres como UTF-8 -->
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Torna a página responsiva em dispositivos móveis -->
+      <title>Detector de Formas na Esteira</title> <!-- Define o título da aba do navegador -->
+      <style> /* Início do bloco de estilos CSS */
+      body { /* Estiliza o corpo da página */
+        font-family: 'Segoe UI', Roboto, sans-serif; /* Define a fonte principal */
+        margin: 0; /* Remove margens padrão */
+        padding: 0; /* Remove espaçamentos internos padrão */
+        background-color: #f0f2f5; /* Define cor de fundo */
+        color: #333; /* Define cor padrão do texto */
+      }
+
+      .container { /* Estiliza o contêiner principal da página */
+        max-width: 960px; /* Define largura máxima */
+        margin: 40px auto; /* Centraliza o contêiner com margem superior/inferior */
+        padding: 20px; /* Adiciona espaçamento interno */
+        background: #ffffff; /* Fundo branco */
+        border-radius: 12px; /* Bordas arredondadas */
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra suave para profundidade */
+      }
+
+      h1 { /* Estiliza o título principal */
+        text-align: center; /* Centraliza o texto */
+        font-size: 2rem; /* Define tamanho da fonte */
+        margin-bottom: 30px; /* Espaçamento abaixo do título */
+        color: #222; /* Cor escura para destaque */
+      }
+
+      .video-container { /* Estiliza a área do vídeo */
+        text-align: center; /* Centraliza o conteúdo */
+        margin-bottom: 30px; /* Espaçamento abaixo do vídeo */
+      }
+
+      .video-container img { /* Estiliza a imagem do vídeo */
+        width: 100%; /* Ocupa toda a largura disponível */
+        max-height: 400px; /* Altura máxima do vídeo */
+        object-fit: cover;  /* Garante que a imagem se ajuste sem distorcer */
+        border-radius: 8px; /* Bordas arredondadas */
+        border: 2px solid #ccc; /* Borda cinza clara */
+      }
+
+      .counters-container { /* Estiliza o contêiner dos contadores */
+        display: flex; /* Usa layout flexível */
+        flex-wrap: wrap; /* Permite quebra de linha dos itens */
+        justify-content: center; /* Centraliza os contadores */
+        gap: 20px; /* Espaçamento entre os contadores */
+        margin-top: 20px; /* Espaçamento acima dos contadores */
+      }
+
+      .counter { /* Estiliza cada bloco de contador */
+        background-color: #007bff; /* Fundo azul padrão */
+        color: white; /* Texto branco */
+        padding: 15px 20px; /* Espaçamento interno */
+        border-radius: 10px; /* Bordas arredondadas */
+        width: 220px; /* Largura fixa */
+        text-align: center; /* Centraliza o texto */
+        transition: transform 0.2s ease; /* Animação suave ao passar o mouse */
+      }
+
+      .counter:hover { /* Estiliza o contador ao passar o mouse */
+        transform: scale(1.05); /* Aumenta ligeiramente o tamanho */
+        background-color: #0056b3; /* Escurece o fundo azul */
+      }
+
+      .counter-label { /* Estiliza o rótulo do contador */
+        font-size: 0.9em; /* Tamanho menor de fonte */
+        margin-bottom: 8px; /* Espaçamento abaixo do rótulo */
+        opacity: 0.85; /* Leve transparência */
+      }
+
+      .counter-value { /* Estiliza o valor numérico do contador */
+        font-size: 1.6em; /* Fonte grande para destaque */
+        font-weight: bold; /* Negrito para ênfase */
+      }
+
+      .status { /* Estiliza a mensagem de status abaixo dos contadores */
+        text-align: center; /* Centraliza o texto */
+        margin-top: 30px; /* Espaçamento acima da mensagem */
+        font-style: italic; /* Texto em itálico */
+        font-size: 1em; /* Tamanho padrão de fonte */
+        color: #555; /* Cor cinza escura */
+      }
+
+      @media (max-width: 600px) { /* Estilos para telas pequenas (responsividade) */
+        .counter { /* Ajusta os contadores para ocupar toda a largura */
+          width: 100%;
+        }
+      }
+    </style> <!-- Fim do bloco de estilos -->
+  </head> <!-- Fim da seção de cabeçalho -->
+
+  <body> <!-- Início do corpo da página -->
+    <div class="container"> <!-- Contêiner principal que centraliza e estiliza o conteúdo -->
+      <h1>Monitoramento da Esteira</h1> <!-- Título principal da página -->
+
+      <div class="video-container"> <!-- Área que exibe o vídeo da esteira -->
+        <img id="videoFeed" src="{{ url_for('stream_de_video') }}" alt="Video Stream" /> <!-- Imagem que recebe o stream de vídeo da rota   Flask -->
+      </div>
+
+      <div class="counters-container"> <!-- Contêiner que agrupa os contadores de formas -->
+        <div class="counter"> <!-- Bloco para contador de retangulares sem metal -->
+          <span class="counter-label">Retangulares s/ Metal</span> <!-- Rótulo do contador -->
+          <span class="counter-value" id="count-rectangle_sem_metal">{{ counters.rectangle_sem_metal }}</span> <!-- Valor dinâmico vindo do   Flask -->
+        </div>
+        <div class="counter"> <!-- Bloco para contador de retangulares com metal -->
+          <span class="counter-label">Retangulares c/ Metal</span>
+          <span class="counter-value" id="count-rectangle_com_metal">{{ counters.rectangle_com_metal }}</span>
+        </div>
+        <div class="counter"> <!-- Bloco para contador de triangulares sem metal -->
+          <span class="counter-label">Triangulares s/ Metal</span>
+          <span class="counter-value" id="count-triangle_sem_metal">{{ counters.triangle_sem_metal }}</span>
+        </div>
+        <div class="counter"> <!-- Bloco para contador de triangulares com metal -->
+          <span class="counter-label">Triangulares c/ Metal</span>
+          <span class="counter-value" id="count-triangle_com_metal">{{ counters.triangle_com_metal }}</span>
+        </div>
+        <div class="counter"> <!-- Bloco para contador de formas diversas sem metal -->
+          <span class="counter-label">Diversos s/ Metal</span>
+          <span class="counter-value" id="count-diverse_sem_metal">{{ counters.diverse_sem_metal }}</span>
+        </div>
+        <div class="counter">  <!-- Bloco para contador de formas diversas com metal -->
+          <span class="counter-label">Diversos c/ Metal</span>
+          <span class="counter-value" id="count-diverse_com_metal">{{ counters.diverse_com_metal }}</span>
+        </div>
+      </div>
+
+      <div class="status" id="metalStatus"> <!-- Área que exibe o total de peças metálicas -->
+        Total de peças metálicas: <span id="metalCount">0</span> <!-- Valor será atualizado via JavaScript -->
+      </div>
+    </div>
+
+    <script> <!-- Script para atualizar os contadores dinamicamente -->
+      function updateCounters() { // Função que busca os contadores via rota Flask
+        fetch("{{ url_for('obter_contadores_json') }}") // Chama a rota que retorna os contadores em JSON
+          .then(response => response.json()) // Converte a resposta para objeto JavaScript
+          .then(data => { // Atualiza os elementos HTML com os novos valores
+            const keys = [
+              "rectangle_sem_metal", "rectangle_com_metal",
+              "triangle_sem_metal", "triangle_com_metal",
+              "diverse_sem_metal", "diverse_com_metal"
+            ];
+            keys.forEach(key => {
+              const el = document.getElementById(`count-${key}`);
+              if (el) el.textContent = data[key];
+            });
+          })
+          .catch(error => console.error('Erro ao buscar contadores:', error)); // Exibe erro no console se falhar
+      }
+
+      function updateMetalCount() { // Função que busca o total de peças metálicas
+        fetch("/get_metal_counter") // Chama a rota que retorna o contador de metal
+          .then(response => response.json())
+          .then(data => {
+            document.getElementById("metalCount").textContent = data.metal_count;
+          });
+      }
+
+      setInterval(updateCounters, 2000); // Atualiza os contadores a cada 2 segundos
+      setInterval(updateMetalCount, 2000); // Atualiza o contador de metal a cada 2 segundos
+    </script>
+  </body>
+</html>
